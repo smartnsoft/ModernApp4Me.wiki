@@ -16,7 +16,7 @@
 
 ###1.1.0.1
 
-* Change the name of the `SnSDefaultExceptionHandler` class to `M4MDefaultExceptionHandler`
+* Changed the name of the `SnSDefaultExceptionHandler` class to `M4MDefaultExceptionHandler`
 * Updated the NuGet dependencies to the lastest version of the ModernApp4Me.Core
 
 ###1.1.0.0

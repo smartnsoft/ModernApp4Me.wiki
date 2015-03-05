@@ -2,6 +2,11 @@
 
 ###1.1.0.2
 
+* Added a BusinessObjectUnavailableHint in to the i18n class
+* Updated the exception handler in order to consider and display the BusinessObjectUnavailableHint as a message
+
+###1.1.0.2
+
 * Clean-up unused property into the `M4MExceptionHandlers` class
 
 ###1.1.0.1
@@ -13,6 +18,10 @@
 * First public version
 
 ##ModernApp4Me.WP8 module
+
+###1.1.0.2
+
+* Updated the NuGet dependencies to the lastest version of the ModernApp4Me.Core
 
 ###1.1.0.1
 

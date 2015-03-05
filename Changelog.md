@@ -1,6 +1,6 @@
 ##ModernApp4Me.Core module
 
-###1.1.0.2
+###1.1.0.3
 
 * Added a BusinessObjectUnavailableHint in to the i18n class
 * Updated the exception handler in order to consider and display the BusinessObjectUnavailableHint as a message
@@ -21,6 +21,7 @@
 
 ###1.1.0.2
 
+* Cleaned-up the exception handler
 * Updated the NuGet dependencies to the lastest version of the ModernApp4Me.Core
 
 ###1.1.0.1

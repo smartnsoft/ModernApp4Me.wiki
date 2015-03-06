@@ -30,7 +30,7 @@ This component exposes 3 methods. The `AnalyseException` method you be invoked m
 * `ShowConnectivityMessageBox`: if a `M4MConnectivityException` exception is thrown;
 * `ShowMessageBox`: if a `M4MBusinessObjectUnavailableException` exception or another exception is thrown. 
 
-##The `M4MExceptionHandlers`
+##The `M4MDefaultExceptionHandlers`
 
 This class is a first implementation of an exception handler which can be used out-of-the-box. You may derive to use it as is, or to derive from it. For every handled exception, it analyses it through its `AnalyseException` method. Please, take a look at the source code implementation, in order to tailor yours.
 

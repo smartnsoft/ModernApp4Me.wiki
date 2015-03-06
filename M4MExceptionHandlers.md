@@ -23,7 +23,7 @@ The `M4Mi18N` class is used to display messages in a i18ned way. It is just a pl
 
 If you have setup a `M4MExceptionHandlers`, you should invoke the `AnalyseException` method from the `UnhandledException` method of your `Application` class and from the `NavigationFailed` method of the  `Frame` class in order to launch the analysis of the `Exception` and display the appropriate message.
 
-##The ExceptionHandler interface methods
+##The `M4MExceptionHandlers` interface methods
 
 This component exposes 3 methods. The `AnalyseException` method you be invoked manually by the developer. This method will invoke 2 other methods when exceptions are raised:
 

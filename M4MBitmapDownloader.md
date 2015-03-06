@@ -18,16 +18,10 @@ The component will handle everything for you, and in particular, if the bitmap i
 
 ##The `M4MBitmapDownloader` interface methods
 
-This component exposes 2 methods. The AnalyseException method you be invoked manually by the developer. This method will invoke 2 other methods when exceptions are raised:
+This component exposes 2 methods :
 
-Running a synchronous BitmapDownloader.get() job
-
-If, for some reason like automatically downloading some content for further off-line access, you need to download a bitmap in a synchronous way, the BitmapDownloader component offers an alternate get() method for running that job, which takes two boolean first arguments:
-
-    isPreBlocking: this flag indicates whether the first command of the job should be performed from the calling thread ;
-    isDownloadBlocking: this flag indicates whether the second command of the job, if any, should executer in the same thread as the calling job thread. 
-
-    If you invoke the get(true, true, null, ...) job, you are ensured that the whole download and binding job is done from the current thread, and this enables to pre-fetch the bitmap, and have it available in the cache (persistence and/or memory). 
+* `LoadImage`: this method downloads the bitmap if it is not into the cache and caches it for further off-line access or faster access later;
+* `GetImage`: this method downloads the bitmap if it not into the cache, caches it for further off-line access or faster access later and returns it. This method has been written to be used mainly with the MVVM pattern.
 
 ##Conclusion
 

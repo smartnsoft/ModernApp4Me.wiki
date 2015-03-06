@@ -8,7 +8,7 @@ Windows phone offers that kind of feature natively through the following `EventH
 
 The ModerApp4Me framework comes with a `M4MExceptionHandlers` class. It has been designed for enabling to centralize in a single place all exceptions thrown by an your application. Whatever the piece of code which causes the exception to be triggered, the `M4MExceptionHandlers` class will be invoked for letting you handle the exception and display a message to the user through a `MessageBox`. The main places where exceptions are thrown is while retrieving business objects, and running some code in a detached thread.
 
-###How to set up a `M4MExceptionHandlers`
+##How to set up a `M4MExceptionHandlers`
 
 In order to benefit from the `M4MExceptionHandlers` component, you need to take the following steps:
 

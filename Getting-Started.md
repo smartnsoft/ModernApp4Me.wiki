@@ -20,7 +20,7 @@ From our experience in Windows Phone development, we have identified a very usua
 
 ##Easing the web services consumption
 
-Coming soon
+From our experience in Windows Phone development, invoke web service is quite complex. It is important to understand and manage many workflows in order to develop good applications such as a 404 error or a network issue. In order to ease the web services consumption, we have created the `M4MBaseWebServiceCaller` and the `M4MWebServiceCaller` that is an abstract implementation. Please read the dedicated [wiki page](https://github.com/smartnsoft/ModernApp4Me/wiki/M4MBaseWebServiceCaller) in order to understand how these class work. 
 
 ##Miscellaneous
 

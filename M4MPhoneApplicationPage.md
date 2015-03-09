@@ -29,6 +29,7 @@ In addition to these 4 main stages you may also configure some class attributes.
 * `SendPage()`: this method can be used in order to manage some analytics and tells to your tools that a page has been visited;
 * `RetrieveMainContainer()`: this method is responsible for retrieving the main `Panel` of the page. It means the `Panel` in which one the data are displayed. This is necessary to automatically set it to visible when the `DataContext` of the page has been set;
 * `RetrieveConnectivityContainer()`: this method is responsible for retrieving the connectivity `Panel` of the page. It means the `Panel` which will be display if the business objects cannot be retrieved because of a network issue. This is necessary to automatically set it to visible or invisible according to the `M4MPhoneApplicationPage` life cycle state;
+* `OnDisplayConnectivityLayout()`: this method is invoked when the connectivity `Panel` is displayed.
 
 Note that the `M4MPhoneApplicationPage` component manages the tombstoned state.
 

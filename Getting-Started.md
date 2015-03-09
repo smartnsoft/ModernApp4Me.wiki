@@ -22,7 +22,7 @@ From our experience in Windows Phone development, we have identified a very usua
 
 Coming soon
 
-##Other components
+##Miscellaneous
 
 * Persistence
 * Tile
@@ -31,4 +31,3 @@ Coming soon
 * Converter
 * Template selector
 * Resolution Image Helper
-* 

@@ -34,16 +34,10 @@ Note that the `M4MPhoneApplicationPage` component manages the tombstoned state.
 
 ##A technico-functional workflow
 
-When deriving from the framework `M4MPhoneApplicationPage` class, you just need to override the life cycle callbacks, and not the traditional `OnNavigatedTo`, `OnNavigatingFrom` and `OnNavigatedFrom` methods, even if you can still override them if necessary. This means that you just need to focus on the provided workflow. This workflow forces to structure in a systematic way your entity, and prompts the developer to focus on how splitting the responsibility of each key stage.
+When deriving from the framework `M4MPhoneApplicationPage` class, you just need to override the life cycle callbacks, and not the traditional `OnNavigatedTo()`, `OnNavigatingFrom()` and `OnNavigatedFrom()` methods, even if you can still override them if necessary. This means that you just need to focus on the provided workflow. This workflow forces to structure in a systematic way your entity, and prompts the developer to focus on how splitting the responsibility of each key stage.
 
-However, the previously described workflow is rather abstract and does not indicate how it integrates with the built-in `OnNavigatedTo`, `OnNavigatingFrom` and `OnNavigatedFrom` methods. During the entity first display, here is some detail about when those callbacks are being invoked:
+However, the previously described workflow is rather abstract and does not indicate how it integrates with the built-in `OnNavigatedTo()`, `OnNavigatingFrom()` and `OnNavigatedFrom()` methods. During the entity first display, these callbacks are being invoked from the `OnNavigatedTo()` method.
 
-    onRetrieveDisplayObjects() is invoked during the entity onCreate() method execution. This involves that this callback will be invoked only once during the entity entire life cycle ;
-    onRetrieveBusinessObjects() is invoked after the entity onResume() method execution has started, necessarily after the previous onRetrieveDisplayObjects() has successfully returned ;
-    onFulfillDisplayObjects() is invoked after the entity onResume() method execution has started, necessarily after the previous onRetrieveBusinessObjects() has successfully returned ;
-    onSynchronizeDisplayObjects() is invoked after the entity onResume() method execution has started, necessarily after the previous onFulfillDisplayObjects() has successfully returned. 
+##Technical implementation details
 
-This interface also enables to reload the entity through the refreshBusinessObjectsAndDisplay() method: this method invokes successively the entity onRetrieveBusinessObjects() and onSynchronizeDisplayObjects() methods.It is especially useful when the entity needs to be reloaded, and prevents from having to code a specific method for retrieving the business objects, and then update the display accordingly.
-Technical implementation details
-
-In the framework, the classes inheriting from that interface are responsible for respecting the hereby described workflow, just like the Smartable interface. Some extra care has been brought to those interface, so that they handle the potential exceptions through the ExceptionHandler, and that all background threads are taken from an internal efficient worker threads pool, just like in the SmartCommands. 
+In the framework, the classes inheriting from that interface are responsible for respecting the hereby described workflow. Some extra care has been brought to those interface, so that they handle the potential exceptions through the `M4MExceptionHandlers` if you have configured any.. 

@@ -1,9 +1,14 @@
 ##ModernApp4Me.Core module
 
+###1.1.0.4
+
+* Changed the visibility of the `RestClient` to protected
+* Set the property `IgnoreResponseStatusCode` to `true` in order to avoid HTTP exceptions when the device does not have network
+
 ###1.1.0.3
 
-* Added a BusinessObjectUnavailableHint in to the i18n class
-* Updated the exception handler in order to consider and display the BusinessObjectUnavailableHint as a message
+* Added a `BusinessObjectUnavailableHint` property in to the `M4Mi18n` class
+* Updated the exception handler in order to consider and display the `BusinessObjectUnavailableHint` property as a message
 
 ###1.1.0.2
 
@@ -18,6 +23,19 @@
 * First public version
 
 ##ModernApp4Me.WP8 module
+
+###1.1.0.5
+
+* Minor update on the `M4MphoneApplicationPage` component/s life cycle
+
+###1.1.0.4
+
+* Updated the `M4MDefaultExceptionHandlers` in order to manage correctly the connectivity issue
+* Updated the `M4MDefaultExceptionHandlers` in order to manage correctly when the user closes a `MessageBox` with the back button of the device.
+
+###1.1.0.3
+
+* Updated the NuGet dependencies to the latest core version 
 
 ###1.1.0.2
 

@@ -6,7 +6,7 @@ From our experience in Windows Phone development, we have identified a very usua
 
 If you think of a `PhoneApplicationPage` life cycle, you may probably conclude that the way it is built and fulfilled is very often the same:
 
-* you retrieve your navigation parameters through the `NavigationContext.QueryString` method ;
+* you retrieve your navigation parameters through the `NavigationContext.QueryString` property ;
 * you retrieve the necessary business objects ;
 * once the business objects are available, you bind the widgets to the business objects, so that the entity graphical state reflects them ;
 * sometimes, you need to update that binding . 
@@ -15,21 +15,28 @@ This pattern is not universal, but applies to a very vast majority of `PhoneAppl
 
 The 4 previously described stages are successively:
 
-    onRetrieveDisplayObjects(): this method is responsible for setting the entity layout, and extract its widgets that should be updated graphically, depending on the business objects it handles. This method is ensured to be invoked from the UI thread ;
-    onRetrieveBusinessObjects(): this method is responsible for getting the business objects which are handled by the entity. This method will be invoked from the UI thread provided the implementing entity does not implement the BusinessObjectsRetrievalAsynchronousPolicy interface (an empty interface, which is used as a kind of Java annotation): in that case, it will be invoked from a background thread. It is allowed to throw a BusinessObjectUnavailableException exception, to express that some of the business objects could not be loaded, and that the entity cannot recover from that status ;
-    onFulfillDisplayObjects(): this method is responsible for binding a first time its previously extracted widgets to its retrieve business objects. This method is ensured to be invoked from the UI thread ;
-    onSynchronizeDisplayObjects(): this method is responsible for binding once again the previously extracted widgets to its business objects, whose state may have changed in the meantime. This method is ensured to be invoked from the UI thread. 
+* `LoadQueryString()`: this method is responsible for retrieving the navigation parameters;
+* `ComputeViewModel()`: this method is responsible for getting the business objects which are handled by the entity. This method can be awaited so you can invoke it as an asynchronous method. It is allowed to throw a `M4MBusinessObjectUnavailableException` exception, to express that some of the business objects could not be loaded, and that the entity cannot recover from that status;
+* `OnFullfillDisplayObjects()`: this method is responsible for binding a first time the widgets with the retrieved business objects. Typically, you can set the `DataContext` with you class that extends `M4MBaseViewModel` here;
+* `Refresh()`: this method is responsible for refreshing your business objects and your UI. This method invokes the `RefreshViewModel()` method in which one you can update the business objects and the view model in order yo update the view. Once again, this method can be awaited so you can invoke it as an asynchronous method. It is allowed to throw a `M4MBusinessObjectUnavailableException` exception, to express that some of the business objects could not be loaded, and that the entity cannot recover from that status;
 
-Note that 3 out of those 4 callbacks will be necessarily from the UI thread: if the entity implements the BusinessObjectsRetrievalAsynchronousPolicy interface, the onRetrieveBusinessObjects() method will be invoked from a background thread, which enables to release the UI thread.
+In addition to these 4 main stages you may also configure some class attributes... : 
+* the boolean `isMVVMUsed` with the default value to `true` can be used in order to inbdicate if your `M4MPhoneApplicationPage` implementation uses the MVVM pattern or not;
+* the boolean `isManagingProgressIndicatorItself` with the default value to `false` can be used in order to indicate if your `M4MPhoneApplicationPage` implementation uses a `ProgressIndicator` or not. If a a `ProgressIndicator` is used, it will be automatically set the visible or invisible according to the life cycle state.
 
-In addition to these 4 main stages, the onBusinessObjectsRetrieved() callback is also invoked every time the onRetrieveBusinessObjects() has successfully been invoked. This callback is a hook that you may override, and which gives you the confirmation that the business objects have been retrieved.
+... and implement other callbacks : 
+* `RetrieveProgressIndicator()`: this method is responsible for retrieving the `ProgressIndicator` owned by the page in order to be managed automatically according to the `M4MPhoneApplicationPage` life cycle state;
+* `SendPage()`: this method can be used in order to manage some analytics and tells to your tools that a page has been visited;
+* `RetrieveMainContainer()`: this method is responsible for retrieving the main `Panel` of the page. It means the `Panel` in which one the data are displayed. This is necessary to automatically set it to visible when the `DataContext` of the page has been set;
+* `RetrieveConnectivityContainer()`: this method is responsible for retrieving the connectivity `Panel` of the page. It means the `Panel` which will be display if the business objects cannot be retrieved because of a network issue. This is necessary to automatically set it to visible or invisible according to the `M4MPhoneApplicationPage` life cycle state;
 
-The framework Activity and Fragment sub-classes all implement this LifeCycle interface: hence, all the entities defined with the framework benefit from this simplified workflow.
-A technico-functional workflow
+Note that the `M4MPhoneApplicationPage` component manages the tombstoned state.
 
-When deriving from the framework LifeCycle implementing basis classes, you just need to override the LifeCycle callback, and not the traditional onCreate(), onStart(), onResume() methods, even if you can still override them if necessary. This means that you just need to focus on the provided workflow. This workflow forces to structure in a systematic way your entity, and prompts the developer to focus on how splitting the responsibility of each key stage.
+##A technico-functional workflow
 
-However, the previously described workflow is rather abstract and does not indicate how it integrates with the built-in onCreate(), onStart(), onResume() methods. During the entity first display, here is some detail about when those callbacks are being invoked:
+When deriving from the framework `M4MPhoneApplicationPage` class, you just need to override the life cycle callbacks, and not the traditional `OnNavigatedTo`, `OnNavigatingFrom` and `OnNavigatedFrom` methods, even if you can still override them if necessary. This means that you just need to focus on the provided workflow. This workflow forces to structure in a systematic way your entity, and prompts the developer to focus on how splitting the responsibility of each key stage.
+
+However, the previously described workflow is rather abstract and does not indicate how it integrates with the built-in `OnNavigatedTo`, `OnNavigatingFrom` and `OnNavigatedFrom` methods. During the entity first display, here is some detail about when those callbacks are being invoked:
 
     onRetrieveDisplayObjects() is invoked during the entity onCreate() method execution. This involves that this callback will be invoked only once during the entity entire life cycle ;
     onRetrieveBusinessObjects() is invoked after the entity onResume() method execution has started, necessarily after the previous onRetrieveDisplayObjects() has successfully returned ;

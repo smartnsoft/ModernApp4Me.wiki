@@ -1,5 +1,9 @@
 ##ModernApp4Me.Core module
 
+###1.1.0.5
+
+* Updated dependencies version
+
 ###1.1.0.4
 
 * Changed the visibility of the `RestClient` to protected
@@ -23,6 +27,10 @@
 * First public version
 
 ##ModernApp4Me.WP8 module
+
+###1.1.0.6
+
+* Updated dependencies version
 
 ###1.1.0.5
 

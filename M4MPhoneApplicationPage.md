@@ -2,7 +2,7 @@ The Windows Phone `PhoneApplicationPage` life cycle is quite rich and complex. I
 
 From our experience in Windows Phone development, we have identified a very usual pattern, and we have decided to capture it through a typical life cycle that has been implemented into our `M4MPhoneApplicationPage` component.
 
-##The Life cycle
+## The Life cycle
 
 If you think of a `PhoneApplicationPage` life cycle, you may probably conclude that the way it is built and fulfilled is very often the same:
 
@@ -35,12 +35,12 @@ In addition to these 4 main stages you may also configure some class attributes.
 
 **Also note that the `viewModel` attributes of the `M4MPhoneApplicationPage` should be a `M4MBaseViewModel` class extension.**
 
-##A technico-functional workflow
+## A technico-functional workflow
 
 When deriving from the framework `M4MPhoneApplicationPage` class, you just need to override the life cycle callbacks, and not the traditional `OnNavigatedTo()`, `OnNavigatingFrom()` and `OnNavigatedFrom()` methods, even if you can still override them if necessary. This means that you just need to focus on the provided workflow. This workflow forces to structure in a systematic way your entity, and prompts the developer to focus on how splitting the responsibility of each key stage.
 
 However, the previously described workflow is rather abstract and does not indicate how it integrates with the built-in `OnNavigatedTo()`, `OnNavigatingFrom()` and `OnNavigatedFrom()` methods. During the entity first display, these callbacks are being invoked from the `OnNavigatedTo()` method.
 
-##Technical implementation details
+## Technical implementation details
 
 In the framework, the classes inheriting from that interface are responsible for respecting the hereby described workflow. Some extra care has been brought to those interface, so that they handle the potential exceptions through the `M4MExceptionHandlers` if you have configured any.. 

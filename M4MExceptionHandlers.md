@@ -8,7 +8,7 @@ Windows phone offers that kind of feature natively through the following `EventH
 
 The ModerApp4Me framework comes with a `M4MExceptionHandlers` class. It has been designed for enabling to centralize in a single place all exceptions thrown by an your application. Whatever the piece of code which causes the exception to be triggered, the `M4MExceptionHandlers` class will be invoked for letting you handle the exception and display a message to the user through a `MessageBox`. The main places where exceptions are thrown is while retrieving business objects, and running some code in a detached thread.
 
-##How to set up a `M4MExceptionHandlers`
+## How to set up a `M4MExceptionHandlers`
 
 In order to benefit from the `M4MExceptionHandlers` component, you need to take the following steps:
 
@@ -19,21 +19,21 @@ The `M4MExceptionHandlers` has one property that is a `M4Mi18N`. The `M4MDefault
 
 The `M4Mi18N` class is used to display messages in a i18ned way. It is just a place-holder for keeping a reference on the error messages strings. 
 
-##Activation of the `M4MExceptionHandlers`
+## Activation of the `M4MExceptionHandlers`
 
 If you have setup a `M4MExceptionHandlers`, you should invoke the `AnalyseException` method from the `UnhandledException` method of your `Application` class and from the `NavigationFailed` method of the  `Frame` class in order to launch the analysis of the `Exception` and display the appropriate message.
 
-##The `M4MExceptionHandlers` interface methods
+## The `M4MExceptionHandlers` interface methods
 
 This component exposes 3 methods. The `AnalyseException` method you be invoked manually by the developer. This method will invoke 2 other methods when exceptions are raised:
 
 * `ShowConnectivityMessageBox`: if a `M4MConnectivityException` exception is thrown;
 * `ShowMessageBox`: if a `M4MBusinessObjectUnavailableException` exception or another exception is thrown. 
 
-##The `M4MDefaultExceptionHandlers`
+## The `M4MDefaultExceptionHandlers`
 
 This class is a first implementation of an exception handler which can be used out-of-the-box. You may derive to use it as is, or to derive from it. For every handled exception, it analyses it through its `AnalyseException` method. Please, take a look at the source code implementation, in order to tailor yours.
 
-##Conclusion
+## Conclusion
 
 With the `M4MExceptionHandlers` component, you can now centralize the way to handle all your application exceptions in one place. If you have integrated an error reporting system in your application, it is also a good place for logging to that system. 

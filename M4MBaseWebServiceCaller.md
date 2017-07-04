@@ -2,7 +2,7 @@ From our experience in Windows Phone development, invoke web service is quite co
 
 **Note : this class uses the RestSharp.Portable third party library**.
 
-##How to use the your own web service caller
+## How to use the your own web service caller
 
 Here are the steps that you need to take:
 
@@ -64,7 +64,7 @@ public sealed class Services : M4MWebServiceCaller
 }
 ```
 
-##The `M4MWebServiceCaller` interface methods
+## The `M4MWebServiceCaller` interface methods
 
 This component exposes 4 methods :
 
@@ -73,7 +73,7 @@ This component exposes 4 methods :
 * `Debug`: this method has to be implemented in your own web service caller implementation. It is invoked in order to display debug messages.
 * `Error`: this method has to be implemented in your own web service caller implementation. It is invoked in order to display error messages.
 
-##Consume a web service method
+## Consume a web service method
 
 For each web service method you would like to consume, you have to extend the `M4MBackedWSUriStringParser` class that extends the `M4MBaseBackedWSUriStringParser` class.
 
